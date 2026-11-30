@@ -865,7 +865,7 @@
       "bye": false,
       "date": "08/12/26",
       "homeTeam": "N.H. Nomads",
-      "notes": "Main",
+      "notes": "At Willow Tavern",
       "played": false,
       "type": "Darts Cup Semi"
     },
@@ -874,7 +874,7 @@
       "bye": false,
       "date": "08/12/26",
       "homeTeam": "Horseshoe",
-      "notes": "Main",
+      "notes": "At Railway Hollinwood",
       "played": false,
       "type": "Darts Cup Semi"
     },
@@ -883,7 +883,7 @@
       "bye": false,
       "date": "08/12/26",
       "homeTeam": "Willow Tavern",
-      "notes": "Sub",
+      "notes": "At Horseshoe",
       "played": false,
       "type": "Darts Cup Semi"
     },
@@ -892,7 +892,7 @@
       "bye": true,
       "date": "08/12/26",
       "homeTeam": "Railway Hollinwood",
-      "notes": "Sub",
+      "notes": "",
       "played": false,
       "type": "Darts Cup Semi"
     },
@@ -901,7 +901,7 @@
       "bye": false,
       "date": "15/12/26",
       "homeTeam": "N.H. Nomads",
-      "notes": "Main",
+      "notes": "At Falconers",
       "played": false,
       "type": "Crib Cup Semi"
     },
@@ -910,7 +910,7 @@
       "bye": false,
       "date": "15/12/26",
       "homeTeam": "Willow Tavern",
-      "notes": "Main",
+      "notes": "At Horseshoe",
       "played": false,
       "type": "Crib Cup Semi"
     },
@@ -919,7 +919,7 @@
       "bye": false,
       "date": "15/12/26",
       "homeTeam": "Falconers",
-      "notes": "Sub",
+      "notes": "At Railway Hollinwood",
       "played": false,
       "type": "Crib Cup Semi"
     },
@@ -928,7 +928,7 @@
       "bye": true,
       "date": "15/12/26",
       "homeTeam": "Houghton Arms",
-      "notes": "Sub",
+      "notes": "",
       "played": false,
       "type": "Crib Cup Semi"
     },
@@ -1563,5 +1563,5 @@
       "type": "Finals Night"
     }
   ],
-  "updated": "2026-11-30T16:25:05.581Z"
+  "updated": "2026-11-30T16:30:25.453Z"
 }
