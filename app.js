@@ -487,6 +487,73 @@ function renderFixtures(fixtures) {
         }
 
 
+        /* VENUE-ONLY EVENTS: PAIRS, INDIVIDUALS AND FINALS NIGHT */
+        const isVenueEvent = type =>
+            /^(Darts|Crib)\s+(Pairs|Individuals?)$/i.test(type) ||
+            /^Finals Night$/i.test(type);
+
+        const venueMatches = matches.filter(match =>
+            isVenueEvent(String(match.type || "").trim())
+        );
+
+        if (venueMatches.length > 0) {
+            const eventTypes = [...new Set(venueMatches.map(match =>
+                String(match.type || "").trim()
+            ))];
+
+            eventTypes.forEach(eventType => {
+                const venues = new Map();
+                const isFinals = /^Finals Night$/i.test(eventType);
+
+                venueMatches.filter(match =>
+                    String(match.type || "").trim() === eventType
+                ).forEach(match => {
+                    [match.homeTeam, match.awayTeam].forEach(value => {
+                        const venue = String(value || "").trim();
+                        if (venue && venue.toUpperCase() !== "BYE" &&
+                            !venues.has(venue.toLowerCase())) {
+                            venues.set(venue.toLowerCase(), venue);
+                        }
+                    });
+                });
+
+                if (eventTypes.length > 1 || venueMatches.length !== matches.length) {
+                    const title = document.createElement("h3");
+                    title.className = "cup-group-heading";
+                    title.textContent = eventType;
+                    section.appendChild(title);
+                }
+
+                const venueList = document.createElement("div");
+                venueList.className = "fixture-list";
+                const names = [...venues.values()];
+                const displayNames = names.length
+                    ? (isFinals ? names.slice(0, 1) : names)
+                    : [isFinals ? "Venue TBC" : "Venues TBC"];
+
+                displayNames.forEach(venue => {
+                    const row = document.createElement("div");
+                    row.className = "fixture-row meeting-row";
+                    const label = document.createElement("div");
+                    label.className = "meeting-location";
+                    label.textContent = venue;
+                    row.appendChild(label);
+                    venueList.appendChild(row);
+                });
+                section.appendChild(venueList);
+            });
+
+            if (venueMatches.length === matches.length) {
+                container.appendChild(section);
+                return;
+            }
+
+            matches = matches.filter(match =>
+                !isVenueEvent(String(match.type || "").trim())
+            );
+        }
+
+
         /* =================================================
            FIXTURE LIST
            ================================================= */
