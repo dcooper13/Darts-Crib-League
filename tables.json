@@ -1005,10 +1005,10 @@
       "type": "League"
     },
     {
-      "awayTeam": "",
+      "awayTeam": "Horseshoe",
       "bye": false,
       "date": "19/01/27",
-      "homeTeam": "",
+      "homeTeam": "N.H. Nomads",
       "notes": "",
       "played": false,
       "type": "Darts Cup Final"
@@ -1023,10 +1023,10 @@
       "type": "Darts Cup Final"
     },
     {
-      "awayTeam": "",
+      "awayTeam": "Railway Hollinwood",
       "bye": false,
       "date": "19/01/27",
-      "homeTeam": "",
+      "homeTeam": "Gardeners Arms",
       "notes": "",
       "played": false,
       "type": "Darts Cup Final"
@@ -1563,5 +1563,5 @@
       "type": "Finals Night"
     }
   ],
-  "updated": "2026-12-09T12:30:09.689Z"
+  "updated": "2026-12-09T12:35:05.502Z"
 }
