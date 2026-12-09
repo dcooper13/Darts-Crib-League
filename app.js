@@ -298,32 +298,12 @@ function shouldShowDrawPlaceholder(typeLower) {
    IDENTIFY MAIN CUP AND SUB CUP FIXTURES
    ========================================================= */
 
-function getCupGroup(match) {
-
-    const type = String(
-        match.type || ""
-    ).trim();
-
-    const note = String(
-        match.notes || ""
-    ).trim();
-
-    /* Only apply to Darts and Crib Cup Semis and Finals */
-
+function getCupGroup(match, index) {
+    const type = String(match.type || "").trim();
     if (!/^(Darts|Crib) Cup (Semi|Final)$/i.test(type)) {
         return "";
     }
-
-    if (/^main( cup)?$/i.test(note)) {
-        return "Main Cup";
-    }
-
-    if (/^sub( cup)?$/i.test(note)) {
-        return "Sub Cup";
-    }
-
-    return "";
-
+    return index < 2 ? "Main Cup" : index < 4 ? "Sub Cup" : "";
 }
 
 
@@ -567,17 +547,20 @@ function renderFixtures(fixtures) {
            GROUP MAIN CUP AND SUB CUP FIXTURES
            ================================================= */
 
-        const mainCupMatches = matches.filter(
-            match => getCupGroup(match) === "Main Cup"
-        );
+        const mainCupMatches = [];
+        const subCupMatches = [];
+        const otherMatches = [];
+        const cupIndexes = new Map();
 
-        const subCupMatches = matches.filter(
-            match => getCupGroup(match) === "Sub Cup"
-        );
-
-        const otherMatches = matches.filter(
-            match => getCupGroup(match) === ""
-        );
+        matches.forEach(match => {
+            const type = String(match.type || "").trim().toLowerCase();
+            const index = cupIndexes.get(type) || 0;
+            cupIndexes.set(type, index + 1);
+            const group = getCupGroup(match, index);
+            if (group === "Main Cup") mainCupMatches.push(match);
+            else if (group === "Sub Cup") subCupMatches.push(match);
+            else otherMatches.push(match);
+        });
 
         const hasCupGroups =
             mainCupMatches.length > 0 ||
@@ -681,11 +664,10 @@ function renderFixtures(fixtures) {
                 const typeLower =
                     type.toLowerCase();
 
-                const notes = group.cupGroup
-
+                const rawNotes = String(match.notes || "").trim();
+                const notes = group.cupGroup && /^(main|sub)( cup)?$/i.test(rawNotes)
                     ? ""
-
-                    : String(match.notes || "").trim();
+                    : rawNotes;
 
 
                 /* =========================================
