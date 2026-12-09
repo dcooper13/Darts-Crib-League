@@ -866,7 +866,7 @@
       "date": "08/12/26",
       "homeTeam": "N.H. Nomads",
       "notes": "At Willow Tavern",
-      "played": false,
+      "played": true,
       "type": "Darts Cup Semi"
     },
     {
@@ -875,7 +875,7 @@
       "date": "08/12/26",
       "homeTeam": "Horseshoe",
       "notes": "At Railway Hollinwood",
-      "played": false,
+      "played": true,
       "type": "Darts Cup Semi"
     },
     {
@@ -884,7 +884,7 @@
       "date": "08/12/26",
       "homeTeam": "Willow Tavern",
       "notes": "At Horseshoe",
-      "played": false,
+      "played": true,
       "type": "Darts Cup Semi"
     },
     {
@@ -1563,5 +1563,5 @@
       "type": "Finals Night"
     }
   ],
-  "updated": "2026-12-09T12:45:07.674Z"
+  "updated": "2026-12-09T12:50:07.278Z"
 }
