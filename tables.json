@@ -1041,10 +1041,10 @@
       "type": "Darts Cup Final"
     },
     {
-      "awayTeam": "",
+      "awayTeam": "Railway Hollinwood",
       "bye": false,
       "date": "26/01/27",
-      "homeTeam": "",
+      "homeTeam": "Gardeners Arms",
       "notes": "",
       "played": false,
       "type": "Crib Cup Final"
@@ -1059,10 +1059,10 @@
       "type": "Crib Cup Final"
     },
     {
-      "awayTeam": "",
+      "awayTeam": "Houghton Arms",
       "bye": false,
       "date": "26/01/27",
-      "homeTeam": "",
+      "homeTeam": "Horseshoe",
       "notes": "",
       "played": false,
       "type": "Crib Cup Final"
@@ -1563,5 +1563,5 @@
       "type": "Finals Night"
     }
   ],
-  "updated": "2026-12-16T10:05:07.349Z"
+  "updated": "2026-12-16T10:10:06.191Z"
 }
